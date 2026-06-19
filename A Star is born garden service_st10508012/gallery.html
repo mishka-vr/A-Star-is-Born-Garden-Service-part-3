@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta name="descripion" content="gareden service">
+        <meta name="keyword" content="grass cutting">
+        <meta name="author" content="Mishka van Rensburg">
+        <meta name="viewpoint" content="width=device-width, initial-scale=1.0">
+        <meta charset="UTF-8">
+        <title>gallery</title>
+        <link rel="stylesheet" href="CSS/style.css">
+        <link rel="stylesheet" href="CSS/lightbox.css"
+    </head>
+    <body>
+        <header>
+            <img src="images/download (1).jpg" >
+            <nav> 
+                <a href="home.html">Home|</a>
+                <a href="about.html"> About us|</a>
+                <a href="gallery.html">Gallery|</a>
+                <a href="services.html">services|</a>
+                <a href="contact.html">contact|</a>
+            </nav>
+            <h2>A Star is Born Garden Service</h2>
+        </header>
+        <main>
+            <h1 ><i>Gallery</i></h1>
+             <div class="gallery-grid">
+                <img src="images/images (2).jpg" class="rounded-photo lightbox-trigger">
+                <img src="images/download (2).jpg" class="rounded-photo lightbox-trigger">
+                <img src="images/images (3).jpg" class="rounded-photo lightbox-trigger">
+                <img src="images/images.jpg" class="rounded-photo lightbox-trigger">
+            </div>
+            <video controls>
+            <source src="images/Download.mp4" type="video/mp4">
+            </video>
+            -- Lightbox overlay:--
+            <div id="lightbox" class="lightbox">
+                <span class="lightbox-close" id="lightboxClose">&times;</span>
+                <button class="lightbox-arrow lightbox-prev" id="lightboxPrev" aria-label="Previous image">&#10094;</button>
+                <img class="lightbox-content" id="lightboxImage">
+                <button class="lightbox-arrow lightbox-next" id="lightboxNext" aria-label="Next image">&#10095;</button>
+            </div>
+
+        </main>
+        <footer>&copy;St10508012</footer>
+        <script src="JS/lightbox.js"></script>
+    </body>

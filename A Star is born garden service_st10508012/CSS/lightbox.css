@@ -1,0 +1,92 @@
+/* ===== Gallery grid (wraps your existing .rounded-photo images) ===== */
+.gallery-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+}
+
+/* Hint that gallery images are clickable */
+.lightbox-trigger {
+    cursor: zoom-in;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.lightbox-trigger:hover {
+    transform: scale(1.03);
+    opacity: 0.9;
+}
+
+/* ===== Lightbox overlay ===== */
+.lightbox {
+    display: none;            /* toggled to 'flex' by JS */
+    position: fixed;
+    z-index: 1000;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    align-items: center;
+    justify-content: center;
+}
+
+.lightbox.is-open {
+    display: flex;
+}
+
+.lightbox-content {
+    max-width: 88vw;
+    max-height: 85vh;
+    border-radius: 8px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    animation: lightbox-zoom 0.25s ease;
+}
+
+@keyframes lightbox-zoom {
+    from { transform: scale(0.9); opacity: 0; }
+    to   { transform: scale(1);   opacity: 1; }
+}
+
+/* Close button */
+.lightbox-close {
+    position: absolute;
+    top: 1.25rem;
+    right: 1.75rem;
+    color: #f1f1f1;
+    font-size: 2.5rem;
+    line-height: 1;
+    font-weight: bold;
+    cursor: pointer;
+    user-select: none;
+}
+
+.lightbox-close:hover {
+    color: #4caf50; /* garden-green accent on hover */
+}
+
+/* Prev / next arrows */
+.lightbox-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    color: #f1f1f1;
+    font-size: 2rem;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+}
+
+.lightbox-prev { left: 1rem; }
+.lightbox-next { right: 1rem; }
+
+.lightbox-arrow:hover {
+    color: #4caf50;
+}
+
+/* Small screens: shrink arrows/close button a bit */
+@media (max-width: 600px) {
+    .lightbox-close { font-size: 2rem; top: 0.75rem; right: 1rem; }
+    .lightbox-arrow { font-size: 1.5rem; }
+}

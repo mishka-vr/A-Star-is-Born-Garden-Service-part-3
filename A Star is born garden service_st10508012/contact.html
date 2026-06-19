@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta name="descripion" content="gareden service">
+        <meta name="keyword" content="grass cutting">
+        <meta name="author" content="Mishka van Rensburg">
+        <meta name="viewpoint" content="width=device-width, initial-scale=1.0">
+        <meta charset="UTF-8">
+        <title>contact</title>
+        <link rel="stylesheet" href="CSS/style.css">
+        <link rel="stylesheet" href="css/formstyle.css">
+    </head>
+    <body>
+        <header>
+            <div>
+             <img src="images/download (1).jpg">
+            <nav> 
+                <a href="home.html">Home|</a>
+                <a href="about.html"> About us|</a>
+                <a href="gallery.html">Gallery|</a>
+                <a href="services.html">services|</a>
+                <a href="contact.html">contact|</a>
+            </nav>
+            <h2>A Star is Born Garden Service</h2>
+            </div>
+        </header>
+        <main>
+           
+                <h1><i>contact us by:</i></h1>
+        
+                <ul><li>e-mail= Astarisborngardenservices@gmail.com</li>
+                <li>contact number(whatsapp or call)= 082 567 9741</li>
+                <li>location: 7 Kliprand st Roodepoort Horizon park</li>
+                </ul>
+                <div class="signup-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3581.218530224425!2d27.88620297468908!3d-26.157011562052357!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1e95a195ffe7cb29%3A0x6c271952d2333f43!2sStar%20Is%20Born%20signs%20and%20Garden%20services!5e0!3m2!1sen!2sza!4v1781867427243!5m2!1sen!2sza" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            <div class="form-section">
+                <h1><i>Sign up for our services</i></h1>
+                <form id="signUpForm" novalidate>
+                    <div class="field">
+                        <label for="fullName"> Full Name*<span class="req"></span></label>
+                        <input type="text" id="fullName" name="fullName" autocomplete="name" placeholder="Mishka Van Rensburg">
+                        <div class="error-message" id="fullNameError"></div>
+                    </div>
+
+                     <div class="field">
+                        <label for="email"> Your email address*<span class="req"></span></label>
+                        <input type="email" id="email" name="email" autocomplete="email" placeholder="mishkavr01@gmail.com">
+                        <div class="error-message" id="emailError"></div>
+                    </div>
+                    
+                     <div class="field">
+                        <label for="cellNum"> Contact number* <span class="req"></span></label>
+                        <input type="text" id="cellNum" name="fullName" autocomplete="tel" placeholder="0000000000">
+                        <div class="hint">10 digits no space is required or dash</div>
+                        <div class="error-message" id="cellNumError"></div>
+                    </div>
+
+                     <div class="field">
+                        <label for="age"> Your age*<span class="req"></span></label>
+                        <input type="text" id="age" name="age" autocomplete="age" placeholder="18">
+                        <div class="error-message" id="ageError"></div>
+                    </div>
+
+                     <div class="field">
+                        <label for="password"> Enter password*<span class="req"></span></label>
+                        <input type="password" id="password" name="password" autocomplete="new-password" placeholder="atleast 8 characters long">
+                        <div class="password-strength">
+                        <div class="password-strength=fill" id="strengthFill"></div></div>
+                        <div class="hint" id="strengtLabel">Use 8+ characters with a number and a symbol</div>
+                        <div class="error-message" id="passwordError"></div>
+                    </div>
+
+                    <div class="field">
+                        <label for="confirmPassword"> Confirm Password*<span class="req"></span></label>
+                        <input type="password" id="confirmPassword" name="confirmPassword" autocomplete="new-password" placeholder="Re-enter password">
+                        <div class="error-message" id="confirmPasswordError"></div>
+                    </div>
+                
+                    <div class="field">
+                        <label for="bio"> Short story*<span class="req"></span></label>
+                       <textarea id="bio"name="bio"maxlength="100"placeholder="Tell us a little about yourself"></textarea>
+                        <div class="char-count" id="bioCount">0/100</div>
+                        <div class="error-message" id="bioError"></div>
+                    </div>
+
+                    <button type="submit">Create account</button> 
+                    <button type="reset">Clear</button>
+                </form>
+            <script>
+(function () {
+
+    const form = document.getElementById("signUpForm");
+
+    const fields = {
+        fullName: {
+            el: document.getElementById("fullName"),
+            errEl: document.getElementById("fullNameError")
+        },
+        email: {
+            el: document.getElementById("email"),
+            errEl: document.getElementById("emailError")
+        },
+        cellNum: {
+            el: document.getElementById("cellNum"),
+            errEl: document.getElementById("cellNumError")
+        },
+        age: {
+            el: document.getElementById("age"),
+            errEl: document.getElementById("ageError")
+        },
+        password: {
+            el: document.getElementById("password"),
+            errEl: document.getElementById("passwordError")
+        },
+        confirmPassword: {
+            el: document.getElementById("confirmPassword"),
+            errEl: document.getElementById("confirmPasswordError")
+        },
+        bio: {
+            el: document.getElementById("bio"),
+            errEl: document.getElementById("bioError")
+        }
+    };
+
+    function setError(field, message) {
+        field.el.classList.add("error");
+        field.el.classList.remove("success");
+        field.errEl.textContent = message;
+        field.errEl.classList.add("error-message");
+    }
+
+    function setSuccess(field) {
+        field.el.classList.remove("error");
+        field.el.classList.add("success");
+        field.errEl.textContent = "";
+        field.errEl.classList.remove("error-message");
+    }
+
+    function validateFullName(showState = true) {
+        const value = fields.fullName.el.value.trim();
+
+        if (value === "") {
+            if (showState) setError(fields.fullName, "Full name is required");
+            return false;
+        }
+
+        if (value.length < 3) {
+            if (showState) setError(fields.fullName, "Full name must be at least 3 characters");
+            return false;
+        }
+
+        if (!/^[a-zA-Z\s]+$/.test(value)) {
+            if (showState) setError(fields.fullName, "Only letters and spaces are allowed");
+            return false;
+        }
+
+        if (showState) setSuccess(fields.fullName);
+        return true;
+    }
+
+    function validateEmail(showState = true) {
+        const value = fields.email.el.value.trim();
+
+        if (value === "") {
+            if (showState) setError(fields.email, "Email is required");
+            return false;
+        }
+
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+            if (showState) setError(fields.email, "Enter a valid email address");
+            return false;
+        }
+
+        if (showState) setSuccess(fields.email);
+        return true;
+    }
+
+    function validateCellNum(showState = true) {
+        const value = fields.cellNum.el.value.trim();
+
+        if (value === "") {
+            if (showState) setError(fields.cellNum, "Contact number is required");
+            return false;
+        }
+
+        if (!/^\d{10}$/.test(value)) {
+            if (showState) setError(fields.cellNum, "Contact number must be exactly 10 digits");
+            return false;
+        }
+
+        if (showState) setSuccess(fields.cellNum);
+        return true;
+    }
+
+    function validateAge(showState = true) {
+        const value = fields.age.el.value.trim();
+
+        if (value === "") {
+            if (showState) setError(fields.age, "Age is required");
+            return false;
+        }
+
+        const age = Number(value);
+
+        if (isNaN(age) || age < 18 || age > 120) {
+            if (showState) setError(fields.age, "Age must be between 18 and 120");
+            return false;
+        }
+
+        if (showState) setSuccess(fields.age);
+        return true;
+    }
+
+    function validatePassword(showState = true) {
+        const value = fields.password.el.value;
+
+        if (value === "") {
+            if (showState) setError(fields.password, "Password is required");
+            return false;
+        }
+
+        if (value.length < 8) {
+            if (showState) setError(fields.password, "Password must be at least 8 characters");
+            return false;
+        }
+
+        if (!/[0-9]/.test(value)) {
+            if (showState) setError(fields.password, "Password must contain at least one number");
+            return false;
+        }
+
+        if (!/[!@#$%^&*(),.?":{}|<>]/.test(value)) {
+            if (showState) setError(fields.password, "Password must contain at least one special character");
+            return false;
+        }
+
+        if (showState) setSuccess(fields.password);
+        return true;
+    }
+
+    function validateConfirmPassword(showState = true) {
+        const password = fields.password.el.value;
+        const confirm = fields.confirmPassword.el.value;
+
+        if (confirm === "") {
+            if (showState) setError(fields.confirmPassword, "Please confirm your password");
+            return false;
+        }
+
+        if (password !== confirm) {
+            if (showState) setError(fields.confirmPassword, "Passwords do not match");
+            return false;
+        }
+
+        if (showState) setSuccess(fields.confirmPassword);
+        return true;
+    }
+
+    function validateBio(showState = true) {
+        const value = fields.bio.el.value.trim();
+
+        if (value === "") {
+            if (showState) setError(fields.bio, "Bio is required");
+            return false;
+        }
+
+        if (value.length < 20) {
+            if (showState) setError(fields.bio, "Bio must be at least 20 characters long");
+            return false;
+        }
+
+        if (showState) setSuccess(fields.bio);
+        return true;
+    }
+
+    // Real-time validation
+    fields.fullName.el.addEventListener("input", validateFullName);
+    fields.email.el.addEventListener("input", validateEmail);
+    fields.cellNum.el.addEventListener("input", validateCellNum);
+    fields.age.el.addEventListener("input", validateAge);
+    fields.password.el.addEventListener("input", () => {
+        validatePassword();
+        validateConfirmPassword();
+    });
+    fields.confirmPassword.el.addEventListener("input", validateConfirmPassword);
+    fields.bio.el.addEventListener("input", validateBio);
+
+    // Form submission
+    form.addEventListener("submit", function (e) {
+
+        const isValid =
+            validateFullName() &&
+            validateEmail() &&
+            validateCellNum() &&
+            validateAge() &&
+            validatePassword() &&
+            validateConfirmPassword() &&
+            validateBio();
+
+        if (!isValid) {
+            e.preventDefault();
+        }
+    });
+
+})();
+</script>
+
+                  
+                     
+        <div class="gallery">
+           <img src="images/images (4).jpg" class="rounded-photo" alt="Gardening Services">
+        </div>
+    </div>
+        </main>
+        <footer>&copy;St10508012</footer>
+    </body>
+</html>

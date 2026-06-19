@@ -1,0 +1,88 @@
+
+.signup-container{
+    width:100%;
+    max-width:550px;
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 5px 15px rgba(0,0,0,.2);
+}
+
+.signup-container iframe{
+    width:100%;
+    height:220px;
+    border:none;
+    margin-bottom:20px;
+}
+
+.signup-container h1{
+    text-align:center;
+    color:darkgreen;
+    margin-bottom:25px;
+}
+
+.field{
+    margin-bottom:15px;
+}
+
+label{
+    display:block;
+    margin-bottom:5px;
+    font-weight:bold;
+}
+
+input,
+textarea{
+    width:100%;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:6px;
+    font-size:15px;
+}
+
+textarea{
+    min-height:120px;
+    resize:vertical;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:6px;
+    background:#007bff;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+button:hover{
+    background:#0056b3;
+}
+
+.error{
+    border:2px solid red;
+}
+
+.success{
+    border:2px solid green;
+}
+
+.error-message{
+    color:red;
+    font-size:13px;
+    margin-top:5px;
+}
+
+.signup-container img{
+    display:block;
+    width:180px;
+    margin:30px auto 0;
+}
+
+.gallery {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
